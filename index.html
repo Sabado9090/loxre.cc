@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite CC Shop - Tarjetas de Crédito Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card-preview {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .card-image {
+            background: linear-gradient(45deg, #8e2de2, #4a00e0);
+            height: 200px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-image::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.1) 0px,
+                rgba(255,255,255,0.1) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            transform: rotate(45deg);
+        }
+        
+        .card-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .detail-item {
+            background: #f1f3f5;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .detail-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .shop-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #495057;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+        
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .filter-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        
+        .price-display {
+            background: #e7f5ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #495057;
+        }
+        
+        .buy-btn {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #6a11cb;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #495057;
+        }
+        
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .bitcoin-status {
+            background: #fff0f0;
+            color: #d94d4d;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            margin: 20px 0;
+        }
+        
+        .generator-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .cc-card {
+            background: linear-gradient(135deg, #434343 0%, #000000 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cc-card::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.05) 0px,
+                rgba(255,255,255,0.05) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+        
+        .cc-brand {
+            text-align: right;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cc-number {
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        
+        .cc-details {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .create-account {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .account-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .submit-btn {
+            background: white;
+            color: #6a11cb;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .success-message {
+            background: #d3f9d8;
+            color: #2b8a3e;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .vote-result {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .vote-positive {
+            background: #d3f9d8;
+            color: #2b8a3e;
+        }
+        .vote-negative {
+            background: #ffdada;
+            color: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">ELITE.CC24</div>
+            <div class="tagline">Tarjetas de Crédito Premium - Alta Calidad </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="card-preview">
+                <h2 class="section-title">Vista Previa de Tarjeta</h2>
+                <div class="card-image">
+                    TARJETA DE CRÉDITO PREMIUM
+                </div>
+                <div class="card-details">
+                    <div class="detail-item">
+                        <div class="detail-label">BIN</div>
+                        <div class="detail-value">4532XX</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Tipo</div>
+                        <div class="detail-value">Visa</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">País</div>
+                        <div class="detail-value">Estados Unidos</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Nivel</div>
+                        <div class="detail-value">Platinum</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="shop-section">
+                <h2 class="section-title">Comprar 5C.C </h2>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="card-type">Tipo de Tarjeta</label>
+                        <select id="card-type">
+                            <option>Visa</option>
+                            <option>Mastercard</option>
+                            <option>American Express</option>
+                            <option>Discover</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="country">País</label>
+                        <select id="country">
+                            <option>Estados Unidos</option>
+                            <option>México</option>
+                            <option>Canadá</option>
+                            <option>Reino Unido</option>
+                            <option>Alemania</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="bin">BIN (6 dígitos)</label>
+                        <input type="text" id="bin" placeholder="Ej: 453212">
+                    </div>
+                </div>
+                
+                <div class="price-display">
+                    <div>Precio</div>
+                    <div class="price">$45.00</div>
+                </div>
+                
+                <!-- PayPal Button -->
+                <a href="https://www.paypal.me/LorenaSalsa" target="_blank" class="buy-btn">Comprar Ahora con PayPal</a>
+                
+                <div class="payment-methods">
+                    <div class="payment-method">
+                        <strong>PayPal</strong>
+                    </div>
+                </div>
+                
+                <!-- Purchase Vote Section -->
+                <div class="purchase-vote" style="margin-top: 20px; padding: 15px; background: #e7f5ff; border-radius: 8px; text-align: center;">
+                    <h3 style="margin-bottom: 10px;">¿Ya compraste?</h3>
+                    <p style="margin-bottom: 15px;">¡Vota para ayudar a otros compradores!</p>
+                    <div style="display: flex; justify-content: center; gap: 10px;">
+                        <button onclick="votePurchase('positive')" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">👍 Compra Segura</button>
+                        <button onclick="votePurchase('negative')" style="background: #f44336; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">👎 Problemas de Compra</button>
+                    </div>
+                    <div id="vote-result" style="margin-top: 15px; font-weight: bold; min-height: 20px;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">✓</div>
+                <h3 class="feature-title">CC Reembolsable</h3>
+                <p>Garantía de reembolso si la tarjeta no funciona</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3 class="feature-title">Live Verificada</h3>
+                <p>Todas las tarjetas verificadas por nuestro sistema</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3 class="feature-title">Múltiples Países</h3>
+                <p>Tarjetas de más de 20 países diferentes</p>
+            </div>
+        </div>
+        
+        
+        <div class="generator-section">
+            <h2 class="section-title">Generador de Tarjetas Premium</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Tarjetas de alta calidad verificadas por nuestro sistema</p>
+            
+            <div class="cards-grid">
+                <!-- Card 1 -->
+                <div class="cc-card">
+                    <div class="cc-brand">VISA</div>
+                    <div class="cc-number">4532 12** **** 5678</div>
+                    <div class="cc-details">
+                        <div>05/27</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="cc-card">
+                    <div class="cc-brand">MASTERCARD</div>
+                    <div class="cc-number">5432 98** **** 4321</div>
+                    <div class="cc-details">
+                        <div>11/26</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="cc-card">
+                    <div class="cc-brand">VISA</div>
+                    <div class="cc-number">4916 78** **** 9876</div>
+                    <div class="cc-details">
+                        <div>03/28</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="cc-card">
+                    <div class="cc-brand">AMEX</div>
+                    <div class="cc-number">3782 82** ***** 3782</div>
+                    <div class="cc-details">
+                        <div>09/25</div>
+                        <div>CVV: ****</div>
+                    </div>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="cc-card">
+                    <div class="cc-brand">DISCOVER</div>
+                    <div class="cc-number">6011 56** **** 7890</div>
+                    <div class="cc-details">
+                        <div>07/27</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="cc-card">
+                    <div class="cc-brand">VISA</div>
+                    <div class="cc-number">4024 00** **** 1234</div>
+                    <div class="cc-details">
+                        <div>12/26</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 7 -->
+                <div class="cc-card">
+                    <div class="cc-brand">MASTERCARD</div>
+                    <div class="cc-number">5123 45** **** 6789</div>
+                    <div class="cc-details">
+                        <div>04/28</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 8 -->
+                <div class="cc-card">
+                    <div class="cc-brand">VISA</div>
+                    <div class="cc-number">4485 23** **** 5678</div>
+                    <div class="cc-details">
+                        <div>08/27</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 9 -->
+                <div class="cc-card">
+                    <div class="cc-brand">MASTERCARD</div>
+                    <div class="cc-number">5555 55** **** 4444</div>
+                    <div class="cc-details">
+                        <div>01/26</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 10 -->
+                <div class="cc-card">
+                    <div class="cc-brand">VISA</div>
+                    <div class="cc-number">4556 78** **** 1234</div>
+                    <div class="cc-details">
+                        <div>06/29</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 11 -->
+                <div class="cc-card">
+                    <div class="cc-brand">AMEX</div>
+                    <div class="cc-number">3714 49** ***** 6789</div>
+                    <div class="cc-details">
+                        <div>10/25</div>
+                        <div>CVV: ****</div>
+                    </div>
+                </div>
+                
+                <!-- Card 12 -->
+                <div class="cc-card">
+                    <div class="cc-brand">DISCOVER</div>
+                    <div class="cc-number">6011 01** **** 2345</div>
+                    <div class="cc-details">
+                        <div>02/27</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 13 -->
+                <div class="cc-card">
+                    <div class="cc-brand">VISA</div>
+                    <div class="cc-number">4929 78** **** 6789</div>
+                    <div class="cc-details">
+                        <div>11/26</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 14 -->
+                <div class="cc-card">
+                    <div class="cc-brand">MASTERCARD</div>
+                    <div class="cc-number">5334 56** **** 7890</div>
+                    <div class="cc-details">
+                        <div>05/28</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+                
+                <!-- Card 15 -->
+                <div class="cc-card">
+                    <div class="cc-brand">VISA</div>
+                    <div class="cc-number">4716 98** **** 3456</div>
+                    <div class="cc-details">
+                        <div>09/27</div>
+                        <div>CVV: ***</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="create-account">
+            <h2>Crear Cuenta</h2>
+            <p>Regístrate para guardar métodos de pago y acceder a lotes exclusivos</p>
+            
+            <form class="account-form">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Nombre completo" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" placeholder="Contraseña" required>
+                </div>
+                <div class="form-group">
+                    <select class="form-control" required>
+                        <option>Estados Unidos</option>
+                        <option>México</option>
+                        <option>Canadá</option>
+                        <option>Reino Unido</option>
+                        <option>Alemania</option>
+                        <option>España</option>
+                        <option>Francia</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Crear Cuenta</button>
+            </form>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            <h3>¡Gracias por tu compra!</h3>
+            <p>Felicitaciones, cada CC de esta base de datos ha sido verificada por nuestro sistema para garantizar una alta calidad. El equipo de Elite.cc24</p>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 Elite CC Shop - Todos los derechos reservados</p>
+            <p>Las tarjetas son solo para fines educativos y de prueba</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Remove the old click handler since we're using PayPal form now
+        document.querySelector('.account-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Cuenta creada exitosamente. Método de pago guardado.');
+        });
+        
+        // Purchase vote function
+        function votePurchase(type) {
+            const resultDiv = document.getElementById('vote-result');
+            if (type === 'positive') {
+                resultDiv.innerHTML = '<div class="vote-result vote-positive">¡Gracias por tu voto positivo! Ayudas a otros compradores a sentirse seguros.</div>';
+            } else {
+                resultDiv.innerHTML = '<div class="vote-result vote-negative">Lamentamos los inconvenientes. Nos pondremos en contacto contigo para resolverlo.</div>';
+            }
+        }
+    </script>
+</body>
+</html>
